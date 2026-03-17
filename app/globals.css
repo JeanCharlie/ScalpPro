@@ -1,26 +1,258 @@
 @import "tailwindcss";
 
+/* Altura del AnnouncementBanner — sincronizar con py-2.5 + text-sm */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --banner-height: 40px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  /* Brand colors */
+  --color-brand:          #5C4A6D;
+  --color-brand-dark:     #4A3A58;
+  --color-brand-gradient: #7D4A6A;
+  --color-banner-start:   #5A3A4A;
+
+  /* Backgrounds */
+  --color-cream:          #FAF7F2;
+  --color-cream-dark:     #F0EDE8;
+
+  /* Text */
+  --color-ink:            #2C2A28;
+  --color-ivory:          #FFFCF8;
+
+  /* Accents */
+  --color-highlight:      #FFD4A3;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Source Serif 4', Georgia, serif;
+
+  /* Animations */
+  --animate-marquee:   marquee 25s linear infinite;
+  --animate-float-up:  float-up 5s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(calc(-100% / var(--marquee-count, 6))); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes float-up {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-18px); }
+}
+
+.animate-float-up {
+  animation: float-up 5s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out;
+}
+
+.benefit-badge {
+  animation: badge-fade-in 0.6s ease-out backwards;
+}
+.benefit-badge-delay-1 { animation-delay: 0.1s; }
+.benefit-badge-delay-2 { animation-delay: 0.2s; }
+.benefit-badge-delay-3 { animation-delay: 0.3s; }
+
+.mode-card {
+  animation: badge-fade-in 0.6s ease-out backwards;
+}
+.mode-card-delay-1 { animation-delay: 0.1s; }
+.mode-card-delay-2 { animation-delay: 0.2s; }
+.mode-card-delay-3 { animation-delay: 0.3s; }
+.mode-card-delay-4 { animation-delay: 0.4s; }
+
+/* Reviews carousel */
+.reviews-track {
+  animation: scroll-reviews 45s linear infinite;
+}
+.reviews-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-reviews {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Efficacy — grid 3 cols desktop / 1 col tablet / carrusel mobile */
+.efficacy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 900px) and (min-width: 769px) {
+  .efficacy-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .efficacy-grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.5rem 0 1.25rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
   }
+  .efficacy-grid::-webkit-scrollbar        { height: 6px; }
+  .efficacy-grid::-webkit-scrollbar-track  { background: rgba(92,74,109,0.08); border-radius: 3px; }
+  .efficacy-grid::-webkit-scrollbar-thumb  { background: rgba(92,74,109,0.25); border-radius: 3px; }
+
+  .efficacy-card {
+    flex: 0 0 85%;
+    min-width: 280px;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+  .efficacy-card:hover { transform: none !important; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Steps — grid 4 cols desktop / 2 cols tablet / carrusel mobile */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  align-items: start;
+}
+
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 36px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, #5C4A6D 0%, #7D4A6A 50%, #5C4A6D 100%);
+  opacity: 0.4;
+  z-index: 0;
+}
+
+@media (max-width: 900px) {
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid::before { display: none; }
+}
+
+@media (max-width: 768px) {
+  .steps-grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.5rem 0 1.25rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .steps-grid::-webkit-scrollbar        { height: 6px; }
+  .steps-grid::-webkit-scrollbar-track  { background: rgba(92,74,109,0.08); border-radius: 3px; }
+  .steps-grid::-webkit-scrollbar-thumb  { background: rgba(92,74,109,0.25); border-radius: 3px; }
+
+  .step-card {
+    flex: 0 0 85%;
+    min-width: 260px;
+    max-width: 300px;
+    scroll-snap-align: start;
+  }
+  .step-card:hover { transform: none !important; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-left {
+  animation: fade-in-left 0.8s ease-out;
+}
+.animate-fade-in-right {
+  animation: fade-in-right 0.8s ease-out 0.2s backwards;
+}
+
+@keyframes fade-in-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes badge-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* How It Works — grid desktop / carrusel mobile */
+.how-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .how-cards-grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.5rem 0 1.25rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .how-cards-grid::-webkit-scrollbar        { height: 6px; }
+  .how-cards-grid::-webkit-scrollbar-track  { background: rgba(92,74,109,0.08); border-radius: 3px; }
+  .how-cards-grid::-webkit-scrollbar-thumb  { background: rgba(92,74,109,0.25); border-radius: 3px; }
+
+  .how-mode-card {
+    flex: 0 0 85%;
+    min-width: 280px;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+  .how-mode-card:hover { transform: none !important; }
+}
+
+/* Before/After slider handle */
+.ba-handle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  margin-left: -0.5px;
+  background: rgba(255, 252, 248, 0.6);
+}
+
+.ba-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 252, 248, 0.88);
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float-up,
+  .animate-fade-in-up,
+  .animate-fade-in-left,
+  .animate-fade-in-right,
+  .benefit-badge,
+  .mode-card,
+  .reviews-track {
+    animation: none;
+  }
 }
